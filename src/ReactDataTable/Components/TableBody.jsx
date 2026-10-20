@@ -5,7 +5,7 @@ import Radio from "./HTML/Radio";
 import NoDataIcon from "./Icons/NoDataIcon";
 import MenuDropdown from "./MenuDropdown";
 import ActionButtons from "./ActionButtons";
-import { getRowKey } from "../utils/getRowId";
+import { getRowKey, getRowId } from "../utils/getRowId";
 
 const TableBody = ({
   useCards,
@@ -72,6 +72,12 @@ const TableBody = ({
       return <span className={styles.cellText}>{row[col.key]}</span>;
     }
     return <span className={styles.cellText}></span>;
+  };
+
+  const isRowSelected = (row) => {
+    if (!hasCheckboxSelection || !Array.isArray(selected)) return false;
+    const rowId = getRowId(row, selectBy);
+    return selected.some((sel) => getRowId(sel, selectBy) === rowId);
   };
 
   const renderSelectionControl = (row) => {
@@ -144,7 +150,7 @@ const TableBody = ({
       const fieldColumns = visibleColumns.filter((c) => c.type !== "action");
 
       return (
-        <div key={rowKey} className={styles.mobileCard}>
+        <div key={rowKey} className={`${styles.mobileCard}${isRowSelected(row) ? ` ${styles.rowSelected}` : ""}`}>
           <div className={styles.mobileCardHeader}>
             <div className={styles.mobileCardHeaderLeft}>
               {renderSelectionControl(row)}
@@ -181,6 +187,7 @@ const TableBody = ({
     const rowKey = getRowKey(row, selectBy, actualRowIndex);
     const hoverClass =
       hoveredRowIndex === actualRowIndex ? styles.rowHover : "";
+    const selectedClass = isRowSelected(row) ? styles.rowSelected : "";
 
     const onCellEnter = () => setHoveredRowIndex(actualRowIndex);
     const onCellLeave = (event) => {
@@ -209,7 +216,7 @@ const TableBody = ({
           <div
             className={`${styles.tableCell} ${styles.stickyCol} ${styles.selectionCell} ${
               actualRowIndex % 2 === 1 ? styles.evenRow : ""
-            } ${hoverClass}`}
+            } ${hoverClass} ${selectedClass}`}
             data-row-index={actualRowIndex}
             onMouseEnter={onCellEnter}
             onMouseLeave={onCellLeave}
@@ -229,7 +236,7 @@ const TableBody = ({
                 col.type === "action" ? styles.actionCell : ""
               } ${stickyFirst} ${
                 actualRowIndex % 2 === 1 ? styles.evenRow : ""
-              } ${hoverClass}`}
+              } ${hoverClass} ${selectedClass}`}
               data-row-index={actualRowIndex}
               onMouseEnter={onCellEnter}
               onMouseLeave={onCellLeave}

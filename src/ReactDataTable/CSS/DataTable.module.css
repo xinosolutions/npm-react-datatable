@@ -1406,3 +1406,1167 @@
     height: 32px;
   }
 }
+
+
+/* ==========================================================================
+ * UI refresh layer (visual only). Public classes and the existing CSS
+ * variables keep their meaning; new tokens are namespaced --dt-* and derive
+ * from --table-theme-color so a consumer theme still drives the look.
+ * ======================================================================== */
+.userDetail {
+  --dt-surface: #fff;
+  --dt-surface-muted: #f8fafc;
+  --dt-border: #e6e8ec;
+  --dt-divider: #eef0f3;
+  --dt-text: #111827;
+  --dt-text-muted: #6b7280;
+  --dt-text-subtle: #9ca3af;
+  --dt-head-bg: #f9fafb;
+  --dt-radius: 12px;
+  --dt-focus-ring: color-mix(in srgb, var(--table-theme-color) 28%, transparent);
+  --dt-accent-soft: color-mix(in srgb, var(--table-theme-color) 10%, var(--dt-surface));
+  --dt-row-selected-bg: color-mix(in srgb, var(--table-theme-color) 9%, var(--dt-surface));
+  --dt-row-selected-hover-bg: color-mix(in srgb, var(--table-theme-color) 13%, var(--dt-surface));
+  --dt-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --dt-shadow-pop: 0 12px 32px -8px rgba(16, 24, 40, 0.18), 0 4px 8px -4px rgba(16, 24, 40, 0.08);
+  --dt-ease: cubic-bezier(0.2, 0, 0, 1);
+  color: var(--dt-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Toolbar ---- */
+.toolbarControl,
+:global(.xs-datatable-toolbar-control) {
+  border-color: var(--dt-border);
+  background: var(--dt-surface);
+  color: #374151;
+  box-shadow: var(--dt-shadow-sm);
+  transition: background-color 0.15s var(--dt-ease), border-color 0.15s var(--dt-ease), box-shadow 0.15s var(--dt-ease);
+}
+.toolbarControl:hover,
+:global(.xs-datatable-toolbar-control:hover) {
+  border-color: #d0d5dd;
+  background: var(--dt-surface-muted);
+}
+
+.userDetailHead .searchContainer input {
+  border-color: var(--dt-border);
+  background-color: var(--dt-surface);
+  color: var(--dt-text);
+  font: inherit;
+  font-size: 0.85rem;
+  box-shadow: var(--dt-shadow-sm);
+  transition: border-color 0.15s var(--dt-ease), box-shadow 0.15s var(--dt-ease), background-color 0.15s var(--dt-ease);
+}
+.userDetailHead .searchContainer input:hover {
+  border-color: #d0d5dd;
+}
+.userDetailHead .searchContainer input:focus {
+  border-color: var(--table-theme-color);
+  box-shadow: 0 0 0 3px var(--dt-focus-ring);
+}
+.userDetailHead .searchContainer:focus-within .searchIcon {
+  color: var(--table-theme-color);
+  opacity: 1;
+}
+.clearButton {
+  border-radius: 999px;
+  transition: background-color 0.15s var(--dt-ease), color 0.15s var(--dt-ease);
+}
+.clearButton:hover {
+  color: var(--dt-text);
+  background-color: #eef0f3;
+}
+.searchSubmitButton {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--table-theme-color) 35%, transparent);
+  transition: filter 0.15s var(--dt-ease), box-shadow 0.15s var(--dt-ease);
+}
+.searchSubmitButton:hover {
+  opacity: 1;
+  filter: brightness(0.94);
+}
+
+/* ---- Frame ---- */
+.userDetailTable {
+  border-color: var(--dt-border);
+  border-radius: var(--dt-radius);
+  background-color: var(--dt-surface);
+  box-shadow: var(--dt-shadow-sm);
+  scrollbar-width: thin;
+  scrollbar-color: #d0d5dd transparent;
+}
+.userDetailTable::-webkit-scrollbar-track {
+  background: transparent;
+}
+.userDetailTable::-webkit-scrollbar-thumb {
+  background: #d0d5dd;
+  border: 2px solid var(--dt-surface);
+  border-radius: 999px;
+}
+.userDetailTable::-webkit-scrollbar-thumb:hover {
+  background: #98a2b3;
+}
+.table {
+  background-color: var(--dt-surface);
+}
+
+/* ---- Cells ---- */
+.tableCell {
+  background-color: var(--dt-surface);
+  color: var(--dt-text);
+  padding: 0.85rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  border-bottom-color: var(--dt-divider);
+  transition: background-color 0.15s var(--dt-ease);
+}
+.evenRow,
+.stickyCol.evenRow,
+.stickyColFirst.evenRow {
+  background-color: var(--dt-surface);
+}
+
+/* ---- Header ---- */
+.tableHead {
+  background-color: var(--dt-head-bg);
+  padding: 0.65rem 1rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  color: var(--dt-text-muted);
+  border-bottom: 1px solid var(--dt-border);
+}
+.tableHead:hover,
+.theadSection .stickyCol:hover,
+.theadSection .stickyColFirst:hover {
+  background-color: var(--dt-head-bg);
+}
+.theadSection .stickyCol,
+.theadSection .stickyColFirst {
+  background-color: var(--dt-head-bg);
+}
+.tableHeadSortable:hover {
+  color: var(--dt-text);
+}
+.tableHead[aria-sort="ascending"],
+.tableHead[aria-sort="descending"] {
+  color: var(--dt-text);
+}
+.sortButton {
+  border-radius: 4px;
+  transition: color 0.15s var(--dt-ease);
+}
+.sortButton:focus-visible {
+  outline: 2px solid var(--table-theme-color);
+  outline-offset: 3px;
+}
+.sortIcon {
+  color: #c4c9d2;
+  opacity: 1;
+  transition: color 0.15s var(--dt-ease), opacity 0.15s var(--dt-ease);
+}
+.tableHeadSortable:hover .sortIcon {
+  color: var(--dt-text-muted);
+}
+.sortIconActive,
+.tableHeadSortable:hover .sortIconActive {
+  color: var(--table-theme-color);
+}
+
+/* ---- Sticky column edge ---- */
+.stickyCol,
+.stickyColFirst {
+  box-shadow: inset -1px 0 0 var(--dt-divider), 6px 0 8px -8px rgba(16, 24, 40, 0.22);
+}
+
+/* ---- Row states ---- */
+.tableRow:hover .tableCell,
+.tableCell.rowHover,
+.tableRow:hover .stickyCol,
+.tableRow:hover .stickyColFirst,
+.stickyCol.rowHover,
+.stickyColFirst.rowHover {
+  background-color: var(--dt-row-hover-bg);
+}
+.tableCell.rowSelected,
+.stickyCol.rowSelected,
+.stickyColFirst.rowSelected {
+  background-color: var(--dt-row-selected-bg);
+}
+.tableCell.rowSelected.rowHover,
+.stickyCol.rowSelected.rowHover,
+.stickyColFirst.rowSelected.rowHover {
+  background-color: var(--dt-row-selected-hover-bg);
+}
+.selectionCell.rowSelected::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--table-theme-color);
+}
+
+/* ---- Checkbox / radio ---- */
+.customCheckbox .checkboxLabel,
+.customRadio .radioLabel {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #c4c9d2;
+  background-color: var(--dt-surface);
+  box-shadow: var(--dt-shadow-sm);
+  box-sizing: border-box;
+  transition: background-color 0.15s var(--dt-ease), border-color 0.15s var(--dt-ease), box-shadow 0.15s var(--dt-ease);
+}
+.customCheckbox .checkboxLabel {
+  border-radius: 4px;
+}
+.customCheckbox:hover .checkboxLabel,
+.customRadio:hover .radioLabel {
+  border-color: var(--table-theme-color);
+  background-color: var(--dt-accent-soft);
+}
+.customCheckbox input[type="checkbox"]:checked + .checkboxLabel {
+  background-color: var(--table-theme-color);
+  border-color: var(--table-theme-color);
+}
+.customCheckbox input[type="checkbox"]:checked + .checkboxLabel::after {
+  left: 4.5px;
+  top: 1.5px;
+  width: 4px;
+  height: 8px;
+  border-width: 0 1.75px 1.75px 0;
+}
+.customRadio input[type="radio"]:checked + .radioLabel {
+  border-color: var(--table-theme-color);
+  border-width: 1.5px;
+  background-color: var(--dt-surface);
+}
+.customRadio input[type="radio"]:checked + .radioLabel::after {
+  width: 8px;
+  height: 8px;
+}
+.customCheckbox input[type="checkbox"]:focus-visible + .checkboxLabel,
+.customRadio input[type="radio"]:focus-visible + .radioLabel {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--dt-focus-ring);
+  border-color: var(--table-theme-color);
+}
+.selectionHeaderSpacer {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---- Empty / loading ---- */
+.noDataCell {
+  padding: 64px 20px;
+  background-color: var(--dt-surface);
+}
+.noDataContent {
+  gap: 10px;
+}
+.noDataIcon {
+  color: var(--dt-text-subtle);
+  opacity: 1;
+  padding: 14px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+  background: var(--dt-surface-muted);
+  box-shadow: inset 0 0 0 1px var(--dt-divider);
+  box-sizing: content-box;
+}
+.noDataTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--dt-text);
+  letter-spacing: -0.01em;
+}
+.noDataMessage {
+  font-size: 0.875rem;
+  color: var(--dt-text-muted);
+}
+.loadingMessage {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--dt-text-muted);
+  background: linear-gradient(90deg, var(--dt-text-subtle) 0%, var(--dt-text) 50%, var(--dt-text-subtle) 100%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: dtShimmer 1.6s linear infinite;
+}
+@keyframes dtShimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+/* ---- Pagination ---- */
+.paginationWrapper {
+  padding-top: 14px;
+}
+.paginationContainer {
+  gap: 10px;
+}
+.paginationInfo {
+  font-size: 0.8125rem;
+  gap: 8px;
+}
+.recordsInfo {
+  color: #374151;
+}
+.pageInfo {
+  color: var(--dt-text-subtle);
+}
+.paginationButton,
+.pageNumberButton {
+  height: 34px;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #374151;
+  background-color: var(--dt-surface);
+  border-color: var(--dt-border);
+  border-radius: 8px;
+  box-shadow: var(--dt-shadow-sm);
+  transition: background-color 0.15s var(--dt-ease), border-color 0.15s var(--dt-ease), color 0.15s var(--dt-ease), box-shadow 0.15s var(--dt-ease);
+}
+.paginationButton {
+  min-width: 72px;
+  padding: 0 14px;
+}
+.paginationButton.arrowButton {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+}
+.pageNumberButton {
+  min-width: 34px;
+  padding: 0 10px;
+}
+.pageNumbers {
+  margin: 0 6px;
+}
+.paginationButton:hover:not(:disabled),
+.pageNumberButton:hover:not(:disabled) {
+  background-color: var(--dt-surface-muted);
+  border-color: #d0d5dd;
+  color: var(--dt-text);
+}
+.paginationButton:focus-visible,
+.pageNumberButton:focus-visible,
+.pageSizeSelect:focus-visible {
+  outline: none;
+  border-color: var(--table-theme-color);
+  box-shadow: 0 0 0 3px var(--dt-focus-ring);
+}
+.paginationButton:disabled {
+  opacity: 1;
+  background-color: var(--dt-surface-muted);
+  color: #c4c9d2;
+  border-color: var(--dt-divider);
+  box-shadow: none;
+}
+.pageNumberButton.activePage,
+.pageNumberButton.activePage:hover {
+  background-color: var(--table-theme-color);
+  border-color: var(--table-theme-color);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--table-theme-color) 40%, transparent);
+  filter: none;
+}
+.chevronIcon {
+  width: 18px;
+  height: 18px;
+}
+.ellipsis {
+  height: 34px;
+  color: var(--dt-text-subtle);
+}
+.pageSizeLabel {
+  font-size: 0.8125rem;
+}
+.pageSizeSelect {
+  height: 34px;
+  padding: 0 30px 0 12px;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #374151;
+  background-color: var(--dt-surface);
+  border-color: var(--dt-border);
+  border-radius: 8px;
+  box-shadow: var(--dt-shadow-sm);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  transition: border-color 0.15s var(--dt-ease), box-shadow 0.15s var(--dt-ease);
+}
+.pageSizeSelect:hover {
+  border-color: #d0d5dd;
+}
+
+/* ---- Mobile cards ---- */
+.mobileCards {
+  gap: 10px;
+  padding: 10px;
+  background-color: var(--dt-surface-muted);
+}
+.mobileCard {
+  background-color: var(--dt-surface);
+  border-color: var(--dt-border);
+  border-radius: 10px;
+  box-shadow: var(--dt-shadow-sm);
+  transition: border-color 0.15s var(--dt-ease), box-shadow 0.15s var(--dt-ease), background-color 0.15s var(--dt-ease);
+}
+.mobileCard.rowSelected {
+  border-color: color-mix(in srgb, var(--table-theme-color) 45%, var(--dt-border));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--table-theme-color) 25%, transparent), var(--dt-shadow-sm);
+}
+.mobileCard.rowSelected .mobileCardHeader {
+  background-color: var(--dt-row-selected-bg);
+}
+.mobileCardHeader {
+  padding: 8px 12px;
+  background-color: var(--dt-surface-muted);
+  border-bottom-color: var(--dt-divider);
+}
+.mobileCardBadge {
+  font-size: 0.75rem;
+  color: var(--dt-text-muted);
+  background-color: var(--dt-surface);
+  box-shadow: inset 0 0 0 1px var(--dt-border);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.mobileCardBody {
+  padding: 2px 0;
+}
+.mobileCardField {
+  padding: 9px 14px;
+  border-bottom-color: var(--dt-divider);
+  gap: 3px;
+}
+.mobileCardLabel {
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--dt-text-muted);
+}
+.mobileCardValue {
+  font-size: 0.875rem;
+  color: var(--dt-text);
+}
+
+/* ---- 3-dot menu ---- */
+.menuButton {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 4px;
+  border-radius: 8px;
+  color: var(--dt-text-subtle);
+}
+.menuButton:hover {
+  background-color: #eef0f3;
+  color: var(--dt-text);
+}
+.menuButtonOpen,
+.menuButtonOpen:hover {
+  background-color: var(--dt-accent-soft);
+  color: var(--table-theme-color);
+}
+.menuIcon {
+  width: 18px;
+  height: 18px;
+}
+.menuDropdown {
+  border-color: #e6e8ec;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px -8px rgba(16, 24, 40, 0.18), 0 4px 8px -4px rgba(16, 24, 40, 0.08);
+  min-width: 160px;
+  padding: 4px;
+  animation: dtMenuIn 0.14s cubic-bezier(0.2, 0, 0, 1);
+  transform-origin: top right;
+}
+@keyframes dtMenuIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.menuItem {
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 7px 10px;
+  color: #374151;
+}
+.menuItemIcon {
+  color: #9ca3af;
+}
+.menuItem:hover,
+.menuItem:focus-visible {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+.menuItem:hover .menuItemIcon {
+  color: #4b5563;
+}
+.menuItemDanger,
+.menuItemDanger .menuItemIcon {
+  color: #dc2626;
+}
+.menuItemDanger:hover {
+  background-color: #fef2f2;
+  color: #b91c1c;
+}
+.menuItemDanger:hover .menuItemIcon {
+  color: #b91c1c;
+}
+.menuItemDanger:not(:first-child) {
+  margin-top: 5px;
+  position: relative;
+}
+.menuItemDanger:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: -3px;
+  height: 1px;
+  background: #eef0f3;
+}
+
+/* ---- Inline action buttons ---- */
+.actionButtons {
+  gap: 4px;
+}
+.actionBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.actionBtn:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+.actionBtn:focus,
+.actionBtn:active {
+  box-shadow: none;
+}
+.actionBtn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.actionBtnNeutral {
+  background: transparent;
+  border-color: transparent;
+  color: #6b7280;
+}
+.actionBtnNeutral:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: #e6e8ec;
+  color: #111827;
+}
+.actionBtnInfo,
+.actionBtnSuccess,
+.actionBtnWarning,
+.actionBtnDanger {
+  border-color: transparent;
+}
+
+/* ---- Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .userDetail *,
+  .menuDropdown,
+  .menuDropdown * {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+  .loadingMessage {
+    -webkit-text-fill-color: currentColor;
+    background: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .paginationButton.arrowButton {
+    flex: 0 0 34px;
+  }
+}
+
+/* ==========================================================================
+ * Pagination footer joined to the table frame (visual only).
+ * Uses :has() to square the table's bottom corners when a footer follows;
+ * browsers without :has() fall back to a separate footer card.
+ * ======================================================================== */
+.userDetail > .paginationWrapper {
+  margin: 0;
+  padding: 10px 14px;
+  background-color: var(--dt-surface);
+  border: 1px solid var(--dt-border);
+  border-radius: var(--dt-radius);
+  box-shadow: var(--dt-shadow-sm);
+  margin-top: 8px;
+}
+.userDetail:has(> .paginationWrapper) > .userDetailTable {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: none;
+}
+.userDetail:has(> .paginationWrapper) > .paginationWrapper {
+  margin-top: 0;
+  border-top: 1px solid var(--dt-divider);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  background-color: var(--dt-surface-muted);
+  border-color: var(--dt-border);
+  border-top-color: var(--dt-divider);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  margin-top: -1px;
+}
+
+.paginationContainer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "size info nav";
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 10px;
+}
+.paginationControls {
+  display: contents;
+}
+.pageSizeSelector {
+  grid-area: size;
+  gap: 6px;
+}
+.paginationInfo {
+  grid-area: info;
+  min-width: 0;
+  gap: 6px;
+  font-size: 0.8125rem;
+}
+.recordsInfo {
+  font-weight: 500;
+  color: var(--dt-text-muted);
+}
+.pageInfo {
+  color: var(--dt-text-subtle);
+}
+.pageNavigation {
+  grid-area: nav;
+  justify-self: end;
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+.pageNumbers {
+  gap: 2px;
+  margin: 0 4px;
+}
+.pageSizeLabel {
+  font-size: 0.8125rem;
+  color: var(--dt-text-muted);
+}
+
+/* Quiet buttons, consistent with toolbar control height */
+.paginationButton,
+.pageNumberButton,
+.pageSizeSelect {
+  height: var(--dt-control-height);
+  min-height: var(--dt-control-height);
+  box-sizing: border-box;
+}
+.paginationButton,
+.pageNumberButton {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: #4b5563;
+  border-radius: 8px;
+}
+.paginationButton {
+  min-width: 0;
+  padding: 0 10px;
+}
+.paginationButton.arrowButton {
+  width: var(--dt-control-height);
+  min-width: var(--dt-control-height);
+  height: var(--dt-control-height);
+}
+.pageNumberButton {
+  min-width: var(--dt-control-height);
+  padding: 0 8px;
+}
+.paginationButton:hover:not(:disabled),
+.pageNumberButton:hover:not(:disabled) {
+  background-color: var(--dt-surface);
+  border-color: var(--dt-border);
+  color: var(--dt-text);
+  box-shadow: var(--dt-shadow-sm);
+}
+.paginationButton:disabled {
+  background-color: transparent;
+  border-color: transparent;
+  color: #c4c9d2;
+}
+.pageNumberButton.activePage,
+.pageNumberButton.activePage:hover {
+  background-color: var(--table-theme-color);
+  border-color: var(--table-theme-color);
+  color: #fff;
+}
+.ellipsis {
+  height: var(--dt-control-height);
+  padding: 0 2px;
+  min-width: 18px;
+  justify-content: center;
+  letter-spacing: 0.05em;
+}
+.pageSizeSelect {
+  padding-top: 0;
+  padding-bottom: 0;
+  background-color: var(--dt-surface);
+}
+
+@media (max-width: 768px) {
+  .userDetail > .paginationWrapper {
+    padding: 10px;
+  }
+  .paginationContainer {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "nav nav"
+      "size info";
+  }
+  .pageNavigation {
+    justify-self: stretch;
+    justify-content: space-between;
+    width: auto;
+  }
+  .pageNumbers {
+    margin: 0;
+  }
+  .paginationButton {
+    flex: 0 0 auto;
+  }
+  .paginationInfo {
+    justify-content: flex-end;
+    text-align: right;
+  }
+  .pageSizeSelector {
+    width: auto;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .userDetail > .paginationWrapper {
+    padding: 10px;
+  }
+  .pageInfo {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .paginationInfo { font-size: 0.75rem; }
+  .recordsInfo { white-space: nowrap; }
+  .pageSizeSelector { gap: 4px; }
+}
+
+
+/* ==========================================================================
+ * Toolbar joined to the table frame as its top section (visual only).
+ * Fallback without :has(): toolbar renders as its own rounded card above.
+ * ======================================================================== */
+.userDetail > .userDetailHead {
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  background-color: var(--dt-surface);
+  border: 1px solid var(--dt-border);
+  border-radius: var(--dt-radius);
+  box-shadow: var(--dt-shadow-sm);
+  gap: 8px 10px;
+}
+.userDetail:has(> .userDetailHead) > .userDetailHead {
+  margin-bottom: 0;
+  border-bottom-color: var(--dt-divider);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: none;
+}
+.userDetail:has(> .userDetailHead) > .userDetailTable {
+  margin-top: -1px;
+  border-top-color: var(--dt-divider);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+/* Shadow for the whole joined frame lives on the outermost pieces */
+.userDetail:has(> .userDetailHead):has(> .paginationWrapper) > .userDetailTable,
+.userDetail:has(> .userDetailHead) > .userDetailTable {
+  box-shadow: none;
+}
+.userDetail:has(> .userDetailHead) {
+  border-radius: var(--dt-radius);
+  box-shadow: var(--dt-shadow-sm);
+}
+.userDetail:has(> .userDetailHead) > .paginationWrapper {
+  box-shadow: none;
+}
+.userDetail:has(> .userDetailHead):not(:has(> .paginationWrapper)) > .userDetailTable {
+  border-bottom-left-radius: var(--dt-radius);
+  border-bottom-right-radius: var(--dt-radius);
+}
+
+.toolbarStart,
+.toolbarLeft {
+  gap: 8px;
+}
+.userDetailHead .searchContainer input,
+.searchSubmitButton,
+.toolbarControl,
+:global(.xs-datatable-toolbar-control) {
+  box-shadow: none;
+}
+.userDetailHead .searchContainer input {
+  background-color: var(--dt-surface-muted);
+}
+.userDetailHead .searchContainer input:hover {
+  background-color: var(--dt-surface);
+}
+.userDetailHead .searchContainer input:focus {
+  background-color: var(--dt-surface);
+  box-shadow: 0 0 0 3px var(--dt-focus-ring);
+}
+
+@media (max-width: 768px) {
+  .userDetail > .userDetailHead {
+    padding: 10px;
+  }
+}
+@media (max-width: 480px) {
+  .userDetail > .userDetailHead {
+    padding: 10px;
+  }
+}
+
+/* ==========================================================================
+ * v4 polish layer (visual only)
+ * ======================================================================== */
+.userDetail {
+  --dt-radius: 14px;
+  --dt-shadow-frame: 0 0 0 1px rgba(16, 24, 40, 0.02), 0 1px 2px rgba(16, 24, 40, 0.05), 0 8px 24px -12px rgba(16, 24, 40, 0.12);
+  --dt-head-bg-translucent: color-mix(in srgb, var(--dt-head-bg) 82%, transparent);
+  --dt-accent: var(--table-theme-color);
+}
+
+/* Opt-in dark palette: add class "dt-dark" on any ancestor (or override --dt-* yourself). */
+:global(.dt-dark) .userDetail {
+  --dt-surface: #111318;
+  --dt-surface-muted: #171a21;
+  --dt-border: #2a2f3a;
+  --dt-divider: #22262f;
+  --dt-text: #e6e8ec;
+  --dt-text-muted: #9aa3b2;
+  --dt-text-subtle: #6b7383;
+  --dt-head-bg: #161920;
+  --dt-row-hover-bg: color-mix(in srgb, var(--table-theme-color) 10%, #111318);
+  --dt-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --dt-shadow-frame: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+:global(.dt-dark) .userDetail .recordsInfo,
+:global(.dt-dark) .userDetail .paginationButton,
+:global(.dt-dark) .userDetail .pageNumberButton,
+:global(.dt-dark) .userDetail .pageSizeSelect,
+:global(.dt-dark) .userDetail .toolbarControl,
+:global(.dt-dark) .userDetail :global(.xs-datatable-toolbar-control) {
+  color: var(--dt-text);
+}
+:global(.dt-dark) .userDetail .menuButton:hover,
+:global(.dt-dark) .userDetail .clearButton:hover {
+  background-color: var(--dt-surface-muted);
+}
+
+/* ---- Frame depth: one layered shadow + inner top highlight ---- */
+.userDetail:has(> .userDetailHead) {
+  box-shadow: var(--dt-shadow-frame);
+}
+.userDetail:not(:has(> .userDetailHead)) > .userDetailTable {
+  box-shadow: var(--dt-shadow-frame);
+}
+.userDetail:has(> .userDetailHead) > .userDetailHead {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* ---- Toolbar ---- */
+.userDetailHead .searchContainer input {
+  transition: border-color 0.18s var(--dt-ease), box-shadow 0.18s var(--dt-ease), background-color 0.18s var(--dt-ease);
+}
+.userDetailHead .searchContainer .searchIcon {
+  transition: color 0.18s var(--dt-ease), transform 0.18s var(--dt-ease);
+}
+.userDetailHead .searchContainer:focus-within .searchIcon {
+  transform: scale(1.06);
+}
+.toolbarControl:active,
+:global(.xs-datatable-toolbar-control:active) {
+  transform: scale(0.98);
+}
+
+/* ---- Header ---- */
+.tableHead {
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  color: #667085;
+  box-shadow: inset 0 -1px 0 var(--dt-border);
+  border-bottom-color: transparent;
+}
+:global(.dt-dark) .userDetail .tableHead {
+  color: var(--dt-text-muted);
+}
+.userDetailTableConstrained .theadSection .tableCell {
+  background-color: var(--dt-head-bg-translucent);
+  -webkit-backdrop-filter: saturate(160%) blur(8px);
+  backdrop-filter: saturate(160%) blur(8px);
+}
+.userDetailTableConstrained .theadSection .stickyCol,
+.userDetailTableConstrained .theadSection .stickyColFirst {
+  background-color: var(--dt-head-bg);
+}
+.tableHeadSortable .sortButton {
+  margin: -4px -6px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background-color 0.15s var(--dt-ease), color 0.15s var(--dt-ease);
+}
+.tableHeadSortable:hover .sortButton {
+  background-color: color-mix(in srgb, var(--dt-text) 5%, transparent);
+}
+.sortIcon {
+  transition: color 0.15s var(--dt-ease), opacity 0.15s var(--dt-ease), transform 0.2s var(--dt-ease);
+}
+.tableHeadSortable:not([aria-sort="ascending"]):not([aria-sort="descending"]) .sortIcon {
+  opacity: 0.45;
+  transform: translateY(-1px);
+}
+.tableHeadSortable:hover .sortIcon,
+.tableHeadSortable .sortButton:focus-visible .sortIcon {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Rows ---- */
+.tableCell {
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+}
+.tableRow:not(.theadSection) .tableCell {
+  animation: dtRowIn 0.22s var(--dt-ease) both;
+}
+@keyframes dtRowIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Thin left accent on hovered / selected row (first cell of the row) */
+.tableRow:not(.theadSection) > .tableCell:first-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: var(--table-theme-color);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition: opacity 0.15s var(--dt-ease), transform 0.2s var(--dt-ease);
+  pointer-events: none;
+}
+.tableRow:not(.theadSection) > .tableCell.rowHover:first-child::after,
+.tableRow:not(.theadSection):hover > .tableCell:first-child::after {
+  opacity: 0.55;
+  transform: none;
+}
+.tableRow:not(.theadSection) > .tableCell.rowSelected:first-child::after {
+  opacity: 1;
+  transform: none;
+  top: 0;
+  bottom: 0;
+  border-radius: 0;
+}
+.selectionCell.rowSelected::before {
+  display: none;
+}
+.tableCell.rowSelected,
+.stickyCol.rowSelected,
+.stickyColFirst.rowSelected {
+  background-color: color-mix(in srgb, var(--table-theme-color) 11%, var(--dt-surface));
+}
+.tableCell.rowSelected.rowHover,
+.stickyCol.rowSelected.rowHover,
+.stickyColFirst.rowSelected.rowHover {
+  background-color: color-mix(in srgb, var(--table-theme-color) 15%, var(--dt-surface));
+}
+
+/* ---- Checkbox / radio: animated check ---- */
+.customCheckbox input[type="checkbox"]:checked + .checkboxLabel::after {
+  animation: dtCheck 0.18s var(--dt-ease) both;
+}
+@keyframes dtCheck {
+  from { opacity: 0; transform: rotate(45deg) scale(0.4); }
+  to { opacity: 1; transform: rotate(45deg) scale(1); }
+}
+.customRadio input[type="radio"]:checked + .radioLabel::after {
+  animation: dtDot 0.18s var(--dt-ease) both;
+}
+@keyframes dtDot {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.customCheckbox:active .checkboxLabel,
+.customRadio:active .radioLabel {
+  transform: scale(0.92);
+}
+.customCheckbox .checkboxLabel,
+.customRadio .radioLabel {
+  transition: background-color 0.15s var(--dt-ease), border-color 0.15s var(--dt-ease), box-shadow 0.15s var(--dt-ease), transform 0.12s var(--dt-ease);
+}
+
+/* ---- Loading: skeleton rows behind the existing text ---- */
+.noDataCell:has(.loadingMessage) {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 20px;
+  background:
+    linear-gradient(var(--dt-surface), var(--dt-surface)) 0 0 / 100% 100%;
+}
+.noDataCell:has(.loadingMessage)::before {
+  content: "";
+  position: absolute;
+  inset: 14px 16px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--dt-surface-muted) 0 12px,
+    transparent 12px 40px
+  );
+  -webkit-mask-image: linear-gradient(90deg, #000 0 22%, transparent 22% 26%, #000 26% 58%, transparent 58% 62%, #000 62% 100%);
+  mask-image: linear-gradient(90deg, #000 0 22%, transparent 22% 26%, #000 26% 58%, transparent 58% 62%, #000 62% 100%);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.noDataCell:has(.loadingMessage)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--dt-surface) 70%, transparent), transparent);
+  transform: translateX(-100%);
+  animation: dtSweep 1.4s var(--dt-ease) infinite;
+  pointer-events: none;
+}
+@keyframes dtSweep {
+  to { transform: translateX(100%); }
+}
+.noDataCell:has(.loadingMessage) .noDataContent {
+  position: relative;
+  z-index: 1;
+}
+.loadingMessage {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--dt-surface);
+  background-image: none;
+  -webkit-background-clip: padding-box;
+  background-clip: padding-box;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+  color: var(--dt-text-muted);
+  box-shadow: 0 0 0 1px var(--dt-border), var(--dt-shadow-sm);
+}
+
+/* ---- Empty state badge ---- */
+.noDataIcon {
+  padding: 16px;
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--table-theme-color) 14%, var(--dt-surface)), var(--dt-surface-muted) 70%);
+  box-shadow: inset 0 0 0 1px var(--dt-divider), 0 0 0 6px color-mix(in srgb, var(--dt-surface-muted) 60%, transparent);
+  color: color-mix(in srgb, var(--table-theme-color) 55%, var(--dt-text-subtle));
+}
+
+/* ---- Footer ---- */
+.pageNumberButton.activePage,
+.pageNumberButton.activePage:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 1px 2px color-mix(in srgb, var(--table-theme-color) 45%, transparent),
+    0 4px 10px -4px color-mix(in srgb, var(--table-theme-color) 55%, transparent);
+}
+.paginationButton:active:not(:disabled),
+.pageNumberButton:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.paginationButton,
+.pageNumberButton {
+  transition: background-color 0.15s var(--dt-ease), border-color 0.15s var(--dt-ease), color 0.15s var(--dt-ease), box-shadow 0.15s var(--dt-ease), transform 0.1s var(--dt-ease);
+}
+
+/* ---- Menu ---- */
+.menuDropdown {
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow:
+    0 0 0 1px rgba(16, 24, 40, 0.04),
+    0 16px 36px -10px rgba(16, 24, 40, 0.22),
+    0 4px 10px -6px rgba(16, 24, 40, 0.1);
+  animation: dtMenuIn2 0.16s cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes dtMenuIn2 {
+  from { opacity: 0; transform: translateY(-4px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.menuItem {
+  border-radius: 7px;
+  gap: 10px;
+  padding: 7px 10px 7px 9px;
+}
+.menuItem:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--table-theme-color, #4FAFA0) 55%, transparent);
+}
+
+/* ---- Mobile cards: elevated + label/value grid ---- */
+.mobileCards {
+  gap: 12px;
+  padding: 12px;
+}
+.mobileCard {
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 6px 16px -10px rgba(16, 24, 40, 0.18);
+  animation: dtRowIn 0.22s var(--dt-ease) both;
+}
+.mobileCardHeader {
+  background-color: var(--dt-surface);
+  padding: 8px 10px 8px 12px;
+}
+.mobileCardField {
+  padding: 10px 14px;
+  gap: 4px;
+}
+.mobileCardLabel {
+  padding-top: 1px;
+}
+.mobileCardValue {
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tableRow .tableCell,
+  .mobileCard,
+  .noDataCell::after,
+  .noDataCell:has(.loadingMessage)::after {
+    animation: none !important;
+  }
+  .noDataCell:has(.loadingMessage)::after {
+    display: none;
+  }
+}
