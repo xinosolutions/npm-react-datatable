@@ -1,6 +1,6 @@
 {
   "name": "@xinosolutions/react-datatable",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "private": false,
   "description": "A modern, feature-rich React DataTable component with search, selection, and customizable columns",
   "type": "module",
