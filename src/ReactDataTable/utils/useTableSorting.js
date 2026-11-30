@@ -108,7 +108,8 @@ export default function useTableSorting({
       if (!activeCol || !isColumnSortable(activeCol, tableSorting)) {
         return rows;
       }
-      return sortRows(rows, sortBy, sortDirection);
+      // Pass column so `sortValue` is used; never sorts via render/html/action output.
+      return sortRows(rows, sortBy, sortDirection, activeCol);
     },
     [isServerSorting, columns, sortBy, sortDirection, disableSort, enabled],
   );

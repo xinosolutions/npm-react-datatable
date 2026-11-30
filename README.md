@@ -275,6 +275,17 @@ search={{
 
 Sorting is **on by default**. The table sorts by the **first sortable column** (`asc`) unless you set `defaultSortBy`. Columns with a `key` are sortable; `type: "number"`, `type: "action"`, and `type: "html"` are not (opt in with `sortable: true` if needed).
 
+Client sorting uses **raw values only** — never `render` / action / HTML cell output. Default is `row[key]`. When `render` shows a formatted or derived value (e.g. `"10h 49m"` from seconds), pass `sortValue` so order matches what users expect:
+
+```jsx
+{
+  key: 'offline',
+  label: 'Offline',
+  render: (row) => formatDuration(row.offlineSec),
+  sortValue: (row) => row.offlineSec,
+}
+```
+
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `mode` | `"client" \| "server"` | `"client"` | `"client"`: sort `rows` in the browser. `"server"`: controlled; parent owns fetch. |
@@ -366,7 +377,8 @@ const [sortDirection, setSortDirection] = useState('asc');
 | `label` | `string` | Header / card label |
 | `type` | `"number" \| "html" \| "action"` | Special column types |
 | `hideOnMobile` | `boolean` | Hide column under 768px |
-| `render` | `(row, index) => ReactNode` | Custom cell renderer |
+| `render` | `(row, index) => ReactNode` | Custom cell renderer (display only; not used for sorting) |
+| `sortValue` | `(row) => unknown` | Raw value for client sort; falls back to `row[key]` |
 | `sortable` | `boolean` | Column sort override (wins over table `disableSort`) |
 | `disableSort` | `boolean` | Disable sort for this column (`sortable: false`) |
 | `hideSorting` | `boolean` | Hide sort arrows for this column |
