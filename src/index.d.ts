@@ -17,6 +17,13 @@ export interface DataTableColumn<Row = Record<string, unknown>> {
   hideOnMobile?: boolean;
   render?: (row: Row, index: number) => ReactNode;
   /**
+   * Raw value used for client-side sorting. Prefer this when `render` shows
+   * a formatted/derived value (e.g. duration label) that should not be sorted
+   * as display text. Sorting never uses `render` / `action` / `html` output.
+   * Falls back to `row[key]` when omitted.
+   */
+  sortValue?: (row: Row) => unknown;
+  /**
    * Column-level sort override. Wins over table `sorting.disableSort`
    * and over default exclusions (`action`, `number`, `html`).
    * `true` enables sort even when the table/type would disable it.

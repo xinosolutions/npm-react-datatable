@@ -1,6 +1,7 @@
 /**
  * Column types that are UI-only or non-comparable by default.
- * Opt in per column with `sortable: true` when a meaningful `key` exists.
+ * Opt in per column with `sortable: true` when a meaningful `key` / `sortValue` exists.
+ * Sorting never uses `render`, `action`, or `html` cell output — only raw values.
  */
 const NON_SORTABLE_TYPES = new Set(["action", "number", "html"]);
 
@@ -35,6 +36,47 @@ export function getFirstSortableColumn(columns, sorting = {}) {
   return columns.find((col) => isColumnSortable(col, sorting)) || null;
 }
 
+/**
+ * Value used for sorting a cell.
+ * Prefer `col.sortValue(row)` when provided; otherwise `row[col.key]`.
+ * Never reads `render` / action / html display output.
+ */
+export function getCellSortValue(row, col, fallbackKey) {
+  if (col && typeof col.sortValue === "function") {
+    return col.sortValue(row);
+  }
+  const key = col?.key ?? fallbackKey;
+  if (!key) return undefined;
+  return row?.[key];
+}
+
+function parseDurationToSeconds(str) {
+  // "10h 49m", "10h 49min", "5h 4m", "45m", "45min", "30s", "15min 11s"
+  const s = str.toLowerCase().replace(/,/g, " ").replace(/\s+/g, " ").trim();
+  if (!s) return null;
+
+  let total = 0;
+  let matched = false;
+  const hour = s.match(/(\d+(?:\.\d+)?)\s*h(?:ours?)?/);
+  const min = s.match(/(\d+(?:\.\d+)?)\s*m(?:in(?:ute)?s?)?/);
+  const sec = s.match(/(\d+(?:\.\d+)?)\s*s(?:ec(?:ond)?s?)?/);
+
+  if (hour) {
+    total += Number(hour[1]) * 3600;
+    matched = true;
+  }
+  if (min) {
+    total += Number(min[1]) * 60;
+    matched = true;
+  }
+  if (sec) {
+    total += Number(sec[1]);
+    matched = true;
+  }
+
+  return matched ? total : null;
+}
+
 function toComparable(value) {
   if (value == null) return "";
   if (typeof value === "number" && !Number.isNaN(value)) return value;
@@ -52,6 +94,9 @@ function toComparable(value) {
     return asDate;
   }
 
+  const asDuration = parseDurationToSeconds(str);
+  if (asDuration != null) return asDuration;
+
   return str.toLowerCase();
 }
 
@@ -66,12 +111,22 @@ export function compareValues(a, b) {
   return 0;
 }
 
-export function sortRows(rows, sortBy, sortDirection = "asc") {
+/**
+ * @param {Array} rows
+ * @param {string} sortBy column key
+ * @param {"asc"|"desc"} sortDirection
+ * @param {object} [column] active column config (for `sortValue`)
+ */
+export function sortRows(rows, sortBy, sortDirection = "asc", column) {
   if (!sortBy || !Array.isArray(rows)) return rows;
 
   const dir = sortDirection === "desc" ? -1 : 1;
+  const col = column && column.key === sortBy ? column : { key: sortBy };
   return [...rows].sort((rowA, rowB) => {
-    const result = compareValues(rowA?.[sortBy], rowB?.[sortBy]);
+    const result = compareValues(
+      getCellSortValue(rowA, col, sortBy),
+      getCellSortValue(rowB, col, sortBy),
+    );
     return result * dir;
   });
 }
