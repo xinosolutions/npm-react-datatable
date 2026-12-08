@@ -13,19 +13,21 @@ export type MobileLayout = "cards" | "table";
 export interface DataTableColumn<Row = Record<string, unknown>> {
   key?: string;
   label?: string;
-  type?: "number" | "html" | "action" | string;
+  type?: "number" | "html" | "action" | "row_status" | string;
   hideOnMobile?: boolean;
   render?: (row: Row, index: number) => ReactNode;
   /**
    * Raw value used for client-side sorting. Prefer this when `render` shows
    * a formatted/derived value (e.g. duration label) that should not be sorted
    * as display text. Sorting never uses `render` / `action` / `html` output.
-   * Falls back to `row[key]` when omitted.
+   * Falls back to `row[key]` when omitted. Use with `sortable: true` on
+   * `render` columns (they are not sortable by default).
    */
   sortValue?: (row: Row) => unknown;
   /**
    * Column-level sort override. Wins over table `sorting.disableSort`
-   * and over default exclusions (`action`, `number`, `html`).
+   * and over default exclusions (`action`, `html`, `row_status`,
+   * and columns with `render`).
    * `true` enables sort even when the table/type would disable it.
    * `false` disables sort even when the table has sorting enabled.
    */

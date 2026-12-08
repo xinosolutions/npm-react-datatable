@@ -1,12 +1,14 @@
 /**
- * Column types that are UI-only or non-comparable by default.
- * Opt in per column with `sortable: true` when a meaningful `key` / `sortValue` exists.
+ * Special column types that are UI-only or non-comparable by default.
+ * Only plain field columns (text / numeric `row[key]` values) sort by default.
+ * Opt in with `sortable: true` (+ `sortValue` when needed).
  * Sorting never uses `render`, `action`, or `html` cell output — only raw values.
  */
-const NON_SORTABLE_TYPES = new Set(["action", "number", "html"]);
+const NON_SORTABLE_TYPES = new Set(["action", "html", "row_status"]);
 
 /**
  * Resolve whether a column is sortable.
+ * Default: plain `key` columns only (no special type, no `render`).
  * Column overrides win over the table-level `disableSort` / `enabled` flag.
  */
 export function isColumnSortable(col, sorting = {}) {
@@ -15,11 +17,14 @@ export function isColumnSortable(col, sorting = {}) {
   const tableDisabled =
     sorting.disableSort === true || sorting.enabled === false;
 
-  // Explicit column override always wins (even for html / etc.)
+  // Explicit column override always wins (even for html / render / etc.)
   if (col.sortable === true || col.disableSort === false) return true;
   if (col.sortable === false || col.disableSort === true) return false;
 
   if (NON_SORTABLE_TYPES.has(col.type)) return false;
+
+  // Custom cell renderers are not sortable by default (display ≠ sort key).
+  if (typeof col.render === "function") return false;
 
   return !tableDisabled;
 }

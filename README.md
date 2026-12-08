@@ -273,14 +273,19 @@ search={{
 
 ### Sorting Object
 
-Sorting is **on by default**. The table sorts by the **first sortable column** (`asc`) unless you set `defaultSortBy`. Columns with a `key` are sortable; `type: "number"`, `type: "action"`, and `type: "html"` are not (opt in with `sortable: true` if needed).
+Sorting is **on by default**. The table sorts by the **first sortable column** (`asc`) unless you set `defaultSortBy`.
 
-Client sorting uses **raw values only** — never `render` / action / HTML cell output. Default is `row[key]`. When `render` shows a formatted or derived value (e.g. `"10h 49m"` from seconds), pass `sortValue` so order matches what users expect:
+**Sortable by default:** plain field columns with a `key` (normal text / number values in `row[key]`).
+
+**Not sortable by default:** `type: "action"`, `type: "html"`, `type: "row_status"`, and any column with a `render` function. Opt in with `sortable: true` (and `sortValue` when the display value is not the sort key).
+
+Client sorting uses **raw values only** — never `render` / action / HTML cell output. Default is `row[key]`. Example for a custom-rendered column:
 
 ```jsx
 {
   key: 'offline',
   label: 'Offline',
+  sortable: true,
   render: (row) => formatDuration(row.offlineSec),
   sortValue: (row) => row.offlineSec,
 }
@@ -375,7 +380,7 @@ const [sortDirection, setSortDirection] = useState('asc');
 |-------|------|-------------|
 | `key` | `string` | Field name on the row |
 | `label` | `string` | Header / card label |
-| `type` | `"number" \| "html" \| "action"` | Special column types |
+| `type` | `"number" \| "html" \| "action" \| "row_status"` | Special column types (`html` / `action` / `row_status` not sortable by default) |
 | `hideOnMobile` | `boolean` | Hide column under 768px |
 | `render` | `(row, index) => ReactNode` | Custom cell renderer (display only; not used for sorting) |
 | `sortValue` | `(row) => unknown` | Raw value for client sort; falls back to `row[key]` |
